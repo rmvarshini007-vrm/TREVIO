@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TREVIO - Travel Booking</title>
+
+    <!-- CSS LINK -->
+    <link rel="stylesheet" href="trevio.css">
+</head>
+
+<body>
+
+    <!-- NAVBAR -->
+    <header>
+        <nav class="navbar">
+            <h1>✈️ TREVIO</h1>
+
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#destinations">Destinations</a>
+                <a href="#about">About</a>
+            </div>
+
+            <a href="#destinations" class="nav-button">Explore Now</a>
+        </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <p class="tagline">YOUR JOURNEY STARTS HERE</p>
+
+            <h2>Explore The World<br>
+                Within Your Budget.</h2>
+
+            <p>Discover beautiful destinations and book
+                your dream international trip with Trevio.</p>
+
+            <a href="#destinations" class="main-button">
+                Explore Destinations ✈️
+            </a>
+        </div>
+    </section>
+
+    <!-- DESTINATIONS -->
+    <section class="destinations" id="destinations">
+
+        <div class="section-heading">
+            <p>DISCOVER THE WORLD</p>
+            <h2>Popular Destinations</h2>
+            <span>Choose your favourite destination</span>
+        </div>
+
+        <div class="destination-container" id="destinationList">
+        </div>
+
+    </section>
+
+    <!-- BOOKING FORM -->
+    <section class="booking-section" id="booking">
+
+        <div class="section-heading">
+            <p>YOUR JOURNEY</p>
+            <h2>Book Your Trip</h2>
+        </div>
+
+        <form id="bookingForm">
+
+            <label>Full Name</label>
+            <input type="text" id="name"
+                   placeholder="Enter your name" required>
+
+            <label>Email Address</label>
+            <input type="email" id="email"
+                   placeholder="Enter your email" required>
+
+            <label>Mobile Number</label>
+            <input type="tel" id="phone"
+                   placeholder="10 digit mobile number"
+                   pattern="[0-9]{10}" maxlength="10" required>
+
+            <label>Travel Date</label>
+            <input type="date" id="date" required>
+
+            <label>Number of Travellers</label>
+            <input type="number" id="persons"
+                   min="1" max="20" value="1" required>
+
+            <div class="summary">
+                <h3>Booking Summary</h3>
+
+                <p>Destination:
+                    <span id="place">-</span>
+                </p>
+
+                <p>Duration: 5 Days / 4 Nights</p>
+
+                <p>Price Per Person:
+                    ₹<span id="price">0</span>
+                </p>
+
+                <h3>Total Amount:
+                    ₹<span id="total">0</span>
+                </h3>
+            </div>
+
+            <button type="submit" class="main-button">
+                Continue to Payment
+            </button>
+
+            <button type="button" class="cancel-button"
+                    onclick="cancelBooking()">
+                Cancel
+            </button>
+
+        </form>
+    </section>
+
+    <!-- PAYMENT DEMO -->
+    <section class="payment-section" id="payment">
+
+        <div class="payment-card">
+            <h2>TREVIO PAYMENT</h2>
+            <p>Complete your booking</p>
+
+            <h1>₹<span id="paymentAmount">0</span></h1>
+
+            <p>Payment Gateway: Razorpay Test Mode</p>
+
+            <p class="demo-message">
+                This is a frontend demo. No real payment is collected.
+            </p>
+
+            <button class="main-button" onclick="payNow()">
+                Pay Now
+            </button>
+
+            <button class="cancel-button"
+                    onclick="backToBooking()">
+                Go Back
+            </button>
+        </div>
+
+    </section>
+
+    <!-- SUCCESS -->
+    <section class="success-section" id="success">
+
+        <div class="success-card">
+            <h1>✓</h1>
+            <h2>Booking Successful!</h2>
+
+            <p>Thank you for choosing Trevio.</p>
+
+            <hr>
+
+            <p>Booking ID: <b id="bookingId"></b></p>
+            <p>Name: <b id="successName"></b></p>
+            <p>Destination: <b id="successPlace"></b></p>
+            <p>Travellers: <b id="successPersons"></b></p>
+            <p>Total Amount: ₹<b id="successAmount"></b></p>
+
+            <p class="demo-message">
+                Demo confirmation only. No actual payment was made.
+            </p>
+
+            <button class="main-button" onclick="goHome()">
+                Back to Home
+            </button>
+        </div>
+
+    </section>
+
+    <!-- ABOUT -->
+    <section class="about" id="about">
+        <h2>About Trevio</h2>
+        <p>
+            Trevio is your travel companion for discovering
+            beautiful international destinations.
+            Travel Smart. Spend Less. Explore More.
+        </p>
+    </section>
+
+    <!-- FOOTER -->
+    <footer>
+        <h2>✈️ TREVIO</h2>
+        <p>Travel Smart. Spend Less. Explore More.</p>
+        <p>© 2026 TREVIO. All Rights Reserved.</p>
+    </footer>
+
+    <!-- JAVASCRIPT LINK -->
+    <script src="trevio.script.js"></script>
+
+</body>
+</html>
