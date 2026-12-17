@@ -8,6 +8,12 @@ const destinations = [
         image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?w=600"
     },
     {
+        name: "Seychelles",
+        country: "Seychelles 🇸🇨",
+        price: 74999,
+        image: "https://images.unsplash.com/photo-1510414842594-a61c69b5ae57?w=600"
+    },
+    {
         name: "Dubai",
         country: "UAE 🇦🇪",
         price: 29999,
@@ -48,8 +54,55 @@ const destinations = [
         country: "Japan 🇯🇵",
         price: 49999,
         image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600"
+    },
+    {
+        name: "Hallstatt",
+        country: "Austria 🇦🇹",
+        price: 54999,
+        image: "https://images.unsplash.com/photo-1515488764276-beab7607c1e6?w=600"
+    },
+    {
+        name: "Santorini",
+        country: "Greece 🇬🇷",
+        price: 49999,
+        image: "https://images.unsplash.com/photo-1533105079780-92b9be482077?w=600"
+    },
+    {
+        name: "Bora Bora",
+        country: "French Polynesia 🇵🇫",
+        price: 89999,
+        image: "https://images.unsplash.com/photo-1500375592092-40eb2168fd21?w=600"
+    },
+    {
+        name: "Cappadocia",
+        country: "Turkey 🇹🇷",
+        price: 44999,
+        image: "https://images.unsplash.com/photo-1533903345306-15d1c30952de?w=600"
+    },
+    {
+        name: "Venice",
+        country: "Italy 🇮🇹",
+        price: 64999,
+        image: "https://images.unsplash.com/photo-1514890547357-a9ee288728e0?w=600"
+    },
+    {
+        name: "Kyoto",
+        country: "Japan 🇯🇵",
+        price: 59999,
+        image: "https://images.unsplash.com/photo-1493976040374-85c8e12f0c0e?w=600"
+    },
+    {
+        name: "Amalfi Coast",
+        country: "Italy 🇮🇹",
+        price: 69999,
+        image: "https://images.unsplash.com/photo-1533587851505-d119e13fa0d7?w=600"
     }
 ];
+
+// RAZORPAY PAYMENT LINK
+
+const razorpayTestLink =
+"https://rzp.io/rzp/yHdCQ9un";
 
 let selectedPlace = null;
 let totalAmount = 0;
@@ -57,7 +110,7 @@ let totalAmount = 0;
 // DISPLAY DESTINATIONS
 
 const destinationList =
-    document.getElementById("destinationList");
+document.getElementById("destinationList");
 
 destinations.forEach((place, index) => {
 
@@ -79,8 +132,8 @@ destinations.forEach((place, index) => {
                 </p>
 
                 <button class="buy-button"
-                    onclick="buyNow(${index})">
-                    Buy Now
+                    onclick="bookNow(${index})">
+                    BOOK NOW
                 </button>
 
             </div>
@@ -88,10 +141,9 @@ destinations.forEach((place, index) => {
     `;
 });
 
+// BOOK NOW
 
-// BUY NOW BUTTON
-
-function buyNow(index) {
+function bookNow (index) {
 
     selectedPlace = destinations[index];
 
@@ -106,28 +158,29 @@ function buyNow(index) {
     calculateTotal();
 
     document.getElementById("booking").style.display = "block";
-
     document.getElementById("payment").style.display = "none";
-
-    document.getElementById("success").style.display = "none";
 
     document.getElementById("booking").scrollIntoView({
         behavior: "smooth"
     });
 }
 
-
-// TOTAL PRICE CALCULATION
+// CALCULATE TOTAL
 
 function calculateTotal() {
 
     if (!selectedPlace) return;
 
-    let persons = Number(
+    const persons = Number(
         document.getElementById("persons").value
     );
 
-    if (persons < 1 || persons > 20) return;
+    if (!Number.isInteger(persons) ||
+        persons < 1 || persons > 20) {
+        totalAmount = 0;
+        document.getElementById("total").textContent = "0";
+        return;
+    }
 
     totalAmount = selectedPlace.price * persons;
 
@@ -139,32 +192,43 @@ document.getElementById("persons").addEventListener(
     "input", calculateTotal
 );
 
-
-// CUSTOMER BOOKING FORM
+// BOOKING FORM
 
 document.getElementById("bookingForm").addEventListener(
     "submit", function(event) {
 
         event.preventDefault();
 
-        if (!selectedPlace) return;
+        if (!selectedPlace) {
+            alert("Please select a destination.");
+            return;
+        }
 
-        let name = document.getElementById("name").value.trim();
-        let email = document.getElementById("email").value.trim();
-        let phone = document.getElementById("phone").value.trim();
-        let date = document.getElementById("date").value;
-        let persons = Number(document.getElementById("persons").value);
+        const name =
+            document.getElementById("name").value.trim();
 
-        if (!name || !email || !phone || !date ||
+        const email =
+            document.getElementById("email").value.trim();
+
+        const phone =
+            document.getElementById("phone").value.trim();
+
+        const date =
+            document.getElementById("date").value;
+
+        const persons =
+            Number(document.getElementById("persons").value);
+
+        if (!name || !email || !/^[0-9]{10}$/.test(phone) ||
+            !date || !Number.isInteger(persons) ||
             persons < 1 || persons > 20) {
 
             alert("Please enter valid booking details.");
             return;
         }
 
-        let selectedDate = new Date(date + "T00:00:00");
-
-        let today = new Date();
+        const selectedDate = new Date(date + "T00:00:00");
+        const today = new Date();
         today.setHours(0, 0, 0, 0);
 
         if (selectedDate < today) {
@@ -172,8 +236,10 @@ document.getElementById("bookingForm").addEventListener(
             return;
         }
 
+        calculateTotal();
+
         if (totalAmount <= 0) {
-            alert("Please check the traveller details.");
+            alert("Please check traveller details.");
             return;
         }
 
@@ -181,7 +247,6 @@ document.getElementById("bookingForm").addEventListener(
             totalAmount.toLocaleString("en-IN");
 
         document.getElementById("booking").style.display = "none";
-
         document.getElementById("payment").style.display = "block";
 
         document.getElementById("payment").scrollIntoView({
@@ -190,58 +255,30 @@ document.getElementById("bookingForm").addEventListener(
     }
 );
 
+// RAZORPAY PAY NOW
 
-// DEMO PAYMENT
+function payNow() {
 
-function demoPayment() {
+    if (!selectedPlace || totalAmount <= 0) {
+        alert("Please complete your booking first.");
+        return;
+    }
 
-    let name = document.getElementById("name").value;
-
-    let persons = document.getElementById("persons").value;
-
-    let bookingId = "TRV" + Date.now().toString().slice(-8);
-
-    document.getElementById("bookingId").textContent =
-        bookingId;
-
-    document.getElementById("successName").textContent =
-        name;
-
-    document.getElementById("successPlace").textContent =
-        selectedPlace.name + ", " + selectedPlace.country;
-
-    document.getElementById("successPersons").textContent =
-        persons;
-
-    document.getElementById("successAmount").textContent =
-        totalAmount.toLocaleString("en-IN");
-
-    document.getElementById("payment").style.display = "none";
-
-    document.getElementById("success").style.display = "block";
-
-    document.getElementById("success").scrollIntoView({
-        behavior: "smooth"
-    });
-
-    alert("Demo booking confirmation generated!");
-
+    // Opens your supplied Razorpay payment link
+    window.location.href = razorpayTestLink;
 }
-
 
 // BACK TO BOOKING
 
 function backToBooking() {
 
     document.getElementById("payment").style.display = "none";
-
     document.getElementById("booking").style.display = "block";
 
     document.getElementById("booking").scrollIntoView({
         behavior: "smooth"
     });
 }
-
 
 // CANCEL BOOKING
 
@@ -252,25 +289,16 @@ function cancelBooking() {
     document.getElementById("bookingForm").reset();
 
     selectedPlace = null;
+    totalAmount = 0;
 }
 
+// SET MINIMUM TRAVEL DATE
 
-// BACK TO HOME
+const dateInput = document.getElementById("date");
 
-function goHome() {
+const localToday = new Date();
+const year = localToday.getFullYear();
+const month = String(localToday.getMonth() + 1).padStart(2, "0");
+const day = String(localToday.getDate()).padStart(2, "0");
 
-    document.getElementById("success").style.display = "none";
-
-    document.getElementById("bookingForm").reset();
-
-    selectedPlace = null;
-
-    document.getElementById("home").scrollIntoView({
-        behavior: "smooth"
-    });
-}
-const razorpayTestLink=
-"https://rzp.io/rzp/yHdCQ9un";
-function paynow() {
-    window.location.href=razorpayTestLink;
-}
+dateInput.min = `${year}-${month}-${day}`;
