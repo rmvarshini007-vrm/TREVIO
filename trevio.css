@@ -11,7 +11,6 @@ body {
     color: #173b59;
 }
 
-/* NAVBAR */
 header {
     background: white;
     padding: 20px 6%;
@@ -39,7 +38,6 @@ header {
 .nav-links a {
     text-decoration: none;
     color: #173b59;
-    font-style: italic;
 }
 
 .nav-links a:hover {
@@ -54,7 +52,6 @@ header {
     text-decoration: none;
 }
 
-/* HERO */
 .hero {
     min-height: 500px;
     padding: 70px 8%;
@@ -109,9 +106,7 @@ header {
     background: #9ed8ff;
 }
 
-/* SECTION HEADING */
-.destinations,
-.booking-section {
+.destinations, .booking-section {
     padding: 65px 6%;
 }
 
@@ -136,7 +131,6 @@ header {
     color: #70869a;
 }
 
-/* DESTINATION CARDS */
 .destination-container {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
@@ -200,7 +194,6 @@ header {
     color: white;
 }
 
-/* BOOKING FORM */
 .booking-section {
     display: none;
     background: #e4f1ff;
@@ -248,7 +241,6 @@ header {
     margin: 12px 0;
 }
 
-/* PAYMENT */
 .payment-section {
     display: none;
     padding: 65px 15px;
@@ -275,6 +267,7 @@ header {
     color: #a56b18;
     font-size: 13px;
     margin: 20px 0;
+    line-height: 1.6;
 }
 
 .cancel-button {
@@ -289,42 +282,6 @@ header {
     cursor: pointer;
 }
 
-/* SUCCESS */
-.success-section {
-    display: none;
-    padding: 60px 15px;
-}
-
-.success-card {
-    max-width: 500px;
-    margin: auto;
-    padding: 35px;
-    background: white;
-    border-radius: 18px;
-    text-align: center;
-    box-shadow: 0 5px 18px rgba(20,60,90,.10);
-}
-
-.success-card h1 {
-    color: #20a36b;
-    font-size: 55px;
-}
-
-.success-card h2 {
-    margin: 12px 0;
-    color: #14517c;
-}
-
-.success-card p {
-    margin: 14px 0;
-}
-
-.success-card hr {
-    border: 1px solid #e4eff8;
-    margin: 20px 0;
-}
-
-/* ABOUT */
 .about {
     background: #e4f1ff;
     padding: 55px 10%;
@@ -342,7 +299,6 @@ header {
     color: #536e84;
 }
 
-/* FOOTER */
 footer {
     background: #123b5d;
     color: white;
@@ -355,7 +311,6 @@ footer h2 {
     font-style: italic;
 }
 
-/* MOBILE RESPONSIVE */
 @media(max-width: 900px) {
     .destination-container {
         grid-template-columns: repeat(2, 1fr);
